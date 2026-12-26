@@ -9,9 +9,15 @@ const ALLOWED_MIME: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
+  "image/x-icon": "ico",
+  "image/vnd.microsoft.icon": "ico",
 };
 
 function matchesMagicBytes(buf: Buffer, mime: string): boolean {
+  if (buf.length < 4) return false;
+  if (mime === "image/x-icon" || mime === "image/vnd.microsoft.icon") {
+    return buf[0] === 0x00 && buf[1] === 0x00 && buf[2] === 0x01 && buf[3] === 0x00;
+  }
   if (buf.length < 12) return false;
   if (mime === "image/jpeg") {
     return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
@@ -46,16 +52,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Ukuran file maksimal 5 MB." }, { status: 400 });
     }
 
-    const ext = ALLOWED_MIME[file.type];
+    let mime = file.type;
+    if (!mime && file.name.toLowerCase().endsWith(".ico")) {
+      mime = "image/x-icon";
+    }
+
+    const ext = ALLOWED_MIME[mime];
     if (!ext) {
       return NextResponse.json(
-        { error: "Format tidak didukung. Gunakan JPG, PNG, atau WebP." },
+        { error: "Format tidak didukung. Gunakan JPG, PNG, WebP, atau ICO." },
         { status: 400 }
       );
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    if (!matchesMagicBytes(buffer, file.type)) {
+    if (!matchesMagicBytes(buffer, mime)) {
       return NextResponse.json(
         { error: "Konten file tidak sesuai dengan format gambar yang diizinkan." },
         { status: 400 }
@@ -63,7 +74,7 @@ export async function POST(req: NextRequest) {
     }
 
     const rawPrefix = String(formData.get("prefix") || "menu").toLowerCase();
-    const prefix = ["menu", "logo", "hero"].includes(rawPrefix) ? rawPrefix : "menu";
+    const prefix = ["menu", "logo", "hero", "favicon"].includes(rawPrefix) ? rawPrefix : "menu";
 
     const filename = `${prefix}/${prefix}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     const supabase = getSupabaseAdmin();
@@ -71,7 +82,7 @@ export async function POST(req: NextRequest) {
     const { error: uploadError } = await supabase.storage
       .from(MENU_IMAGES_BUCKET)
       .upload(filename, buffer, {
-        contentType: file.type,
+        contentType: mime,
         cacheControl: "3600",
         upsert: false,
       });

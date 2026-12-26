@@ -21,11 +21,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const setting = await getCafeSetting();
+  const faviconHref = setting.faviconUrl || setting.logoUrl || "/images/logo-cream.png";
 
   return (
     <html lang="id" data-theme="dark" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#2E331D" />
+        <link rel="icon" href={faviconHref} />
+        <link rel="apple-touch-icon" href={faviconHref} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -14,6 +14,7 @@ export interface CafeSettingDTO {
   openHours: string;
   whatsappNumber: string;
   logoUrl: string;
+  faviconUrl: string;
   heroImageUrl: string;
   instagramHandle: string;
 }
@@ -35,6 +36,7 @@ export default function AdminSettingsClient({
   const router = useRouter();
   const [form, setForm] = useState<CafeSettingDTO>(initialSetting);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [uploadingFavicon, setUploadingFavicon] = useState(false);
   const [uploadingHero, setUploadingHero] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -50,12 +52,13 @@ export default function AdminSettingsClient({
 
   async function handleUpload(
     e: React.ChangeEvent<HTMLInputElement>,
-    kind: "logo" | "hero"
+    kind: "logo" | "hero" | "favicon"
   ) {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (kind === "logo") setUploadingLogo(true);
+    else if (kind === "favicon") setUploadingFavicon(true);
     else setUploadingHero(true);
 
     try {
@@ -74,6 +77,12 @@ export default function AdminSettingsClient({
           "Logo Diunggah",
           "Klik Simpan Pengaturan Website untuk menerapkan logo baru."
         );
+      } else if (kind === "favicon") {
+        setForm((prev) => ({ ...prev, faviconUrl: data.imageUrl }));
+        await swalSuccess(
+          "Favicon Diunggah",
+          "Klik Simpan Pengaturan Website untuk menerapkan ikon tab browser baru."
+        );
       } else {
         setForm((prev) => ({ ...prev, heroImageUrl: data.imageUrl }));
         await swalSuccess(
@@ -85,6 +94,7 @@ export default function AdminSettingsClient({
       await swalError("Gagal Unggah Gambar", "Terjadi kesalahan saat mengunggah gambar.");
     } finally {
       if (kind === "logo") setUploadingLogo(false);
+      else if (kind === "favicon") setUploadingFavicon(false);
       else setUploadingHero(false);
       e.target.value = "";
     }
@@ -278,6 +288,58 @@ export default function AdminSettingsClient({
         </section>
       </div>
 
+      {/* Favicon Browser Card */}
+      <section className="rounded-3xl border border-[#E6DFD1] bg-white p-6 shadow-sm">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-serif text-xl font-bold text-[#2E331D]">
+              Favicon (Ikon Tab Browser)
+            </h2>
+            <p className="mt-1 text-xs text-[#5E6153]">
+              Ikon kecil yang muncul di tab browser. Mendukung file <strong>.ico</strong>,{" "}
+              <strong>.png</strong>, atau <strong>.webp</strong> (disarankan rasio 1:1).
+            </p>
+          </div>
+
+          {/* Browser Tab Mini Preview */}
+          <div className="inline-flex items-center gap-2.5 self-start rounded-xl border border-[#E6DFD1] bg-[#F4F2EC] px-3.5 py-2 shadow-inner sm:self-auto">
+            <img
+              src={form.faviconUrl || form.logoUrl || "/images/logo-cream.png"}
+              alt="Pratinjau favicon"
+              className="h-5 w-5 rounded object-contain bg-[#2E331D] p-0.5"
+            />
+            <span className="max-w-[160px] truncate text-xs font-medium text-[#2E331D]">
+              {form.cafeName || "Heaven Rustic Coffee"}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2E331D] px-4 py-2.5 text-xs font-semibold text-[#F7F3EA] shadow-sm transition hover:bg-[#3C4226]">
+            <Upload className="h-4 w-4" />
+            {uploadingFavicon ? "Mengunggah..." : "Unggah Favicon (.ico / .png)"}
+            <input
+              type="file"
+              accept=".ico,image/x-icon,image/vnd.microsoft.icon,image/png,image/webp"
+              onChange={(e) => handleUpload(e, "favicon")}
+              disabled={uploadingFavicon}
+              className="hidden"
+            />
+          </label>
+
+          {form.faviconUrl && (
+            <button
+              type="button"
+              onClick={() => setForm((prev) => ({ ...prev, faviconUrl: "" }))}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6DFD1] bg-[#F7F3EA] px-3.5 py-2.5 text-xs font-semibold text-[#5E6153] transition hover:border-[#2E331D] hover:text-[#2E331D]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Gunakan Logo Default
+            </button>
+          )}
+        </div>
+      </section>
+
       {/* Cafe Information Form */}
       <section className="rounded-3xl border border-[#E6DFD1] bg-white p-6 shadow-sm">
         <h2 className="font-serif text-xl font-bold text-[#2E331D]">Informasi Kafe &amp; Kontak</h2>
@@ -375,7 +437,7 @@ export default function AdminSettingsClient({
         <div className="mt-6 flex justify-end border-t border-[#E6DFD1] pt-5">
           <button
             type="submit"
-            disabled={saving || uploadingLogo || uploadingHero}
+            disabled={saving || uploadingLogo || uploadingHero || uploadingFavicon}
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#232915] via-[#2E331D] to-[#3C4226] px-6 py-3 text-sm font-semibold text-[#F7F3EA] shadow-sm transition hover:brightness-110 disabled:opacity-50"
           >
             <Save className="h-4 w-4" />

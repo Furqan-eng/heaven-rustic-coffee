@@ -49,6 +49,7 @@ model CafeSetting {
   openHours       String
   whatsappNumber  String
   logoUrl         String @default("")
+  faviconUrl      String @default("")
   heroImageUrl    String @default("/uploads/hero-cafe.webp")
   instagramHandle String @default("@heavenrusticcoffee")
 }

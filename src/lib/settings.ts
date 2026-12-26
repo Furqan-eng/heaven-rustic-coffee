@@ -12,6 +12,7 @@ const DEFAULT_CAFE_SETTING = {
   openHours: "Buka Setiap Hari: 07.00 - 23.00 WIB",
   whatsappNumber: "6281234567890",
   logoUrl: "",
+  faviconUrl: "",
   heroImageUrl: "/uploads/hero-cafe.webp",
   instagramHandle: "@heavenrusticcoffee",
 };

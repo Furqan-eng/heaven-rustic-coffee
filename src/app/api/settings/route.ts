@@ -39,6 +39,7 @@ export async function PUT(req: NextRequest) {
     const openHours = String(body.openHours || "").trim();
     const whatsappNumber = String(body.whatsappNumber || "").trim();
     const logoUrl = safeAssetPath(String(body.logoUrl || ""), "");
+    const faviconUrl = safeAssetPath(String(body.faviconUrl || ""), "");
     const heroImageUrl =
       safeAssetPath(String(body.heroImageUrl || ""), "/uploads/hero-cafe.webp") ||
       "/uploads/hero-cafe.webp";
@@ -65,6 +66,7 @@ export async function PUT(req: NextRequest) {
       openHours,
       whatsappNumber,
       logoUrl,
+      faviconUrl,
       heroImageUrl,
       instagramHandle,
     };
