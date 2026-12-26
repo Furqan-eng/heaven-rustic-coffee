@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="dark"] {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Mode Gelap (Olive Logo) — Default */
+  --bg-page: #3c4226;
+  --bg-nav: #2e331d;
+  --bg-nav-alpha: rgba(46, 51, 29, 0.94);
+  --border-nav: #4a5230;
+  --bg-card: #32381f;
+  --bg-card-hover: #3a4124;
+  --bg-subtle: #2a2f1a;
+  --bg-input: #272c18;
+  --border-card: #4d5533;
+  --text-main: #eae0cc;
+  --text-muted: #c8bea8;
+  --accent: #d4b98c;
+  --accent-hover: #eae0cc;
+  --accent-ink: #232815;
+  --btn-primary-bg: #d4b98c;
+  --btn-primary-hover: #eae0cc;
+  --btn-primary-ink: #232815;
+  --badge-bg: #d4b98c;
+  --badge-ink: #232815;
+  --pill-active-bg: #d4b98c;
+  --pill-active-ink: #232815;
+
+  /* Inverted Menu Card — Warm Cream on Dark Olive */
+  --menu-card-surface: #f3ede0;
+  --menu-card-border: #dfd6c3;
+  --menu-card-divider: #e2dac9;
+  --menu-card-title: #242916;
+  --menu-card-desc: #5a604b;
+  --menu-card-price: #9c6334;
+  --menu-card-btn-bg: #2e331d;
+  --menu-card-btn-hover: #3c4226;
+  --menu-card-btn-ink: #f3ede0;
+  --menu-card-stepper-bg: #e8e0cf;
+  --menu-card-stepper-minus-bg: #ffffff;
+  --menu-card-stepper-minus-ink: #242916;
+}
+
+:root[data-theme="light"] {
+  /* Mode Terang (Clean Cream) */
+  --bg-page: #fbf9f4;
+  --bg-nav: #f7f3ea;
+  --bg-nav-alpha: rgba(247, 243, 234, 0.95);
+  --border-nav: #e6dfd1;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fffdf9;
+  --bg-subtle: #f7f3ea;
+  --bg-input: #ffffff;
+  --border-card: #e6dfd1;
+  --text-main: #2e331d;
+  --text-muted: #5e6153;
+  --accent: #b87d4b;
+  --accent-hover: #9e6637;
+  --accent-ink: #ffffff;
+  --btn-primary-bg: #2e331d;
+  --btn-primary-hover: #3c4226;
+  --btn-primary-ink: #f7f3ea;
+  --badge-bg: #b87d4b;
+  --badge-ink: #ffffff;
+  --pill-active-bg: #2e331d;
+  --pill-active-ink: #f7f3ea;
+
+  /* Inverted Menu Card — Deep Olive Gradient on Warm Cream */
+  --menu-card-surface: linear-gradient(180deg, #3c4226 0%, #32381f 100%);
+  --menu-card-border: #4f5733;
+  --menu-card-divider: #4e5634;
+  --menu-card-title: #f5efe4;
+  --menu-card-desc: #cfc6b4;
+  --menu-card-price: #e5c99b;
+  --menu-card-btn-bg: #eae0cc;
+  --menu-card-btn-hover: #dccba8;
+  --menu-card-btn-ink: #232815;
+  --menu-card-stepper-bg: #272c18;
+  --menu-card-stepper-minus-bg: #3c4226;
+  --menu-card-stepper-minus-ink: #f5efe4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    @apply antialiased transition-colors duration-200;
+  }
+}
+
+.menu-card-surface {
+  background: var(--menu-card-surface);
+  border-color: var(--menu-card-border);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

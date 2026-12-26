@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="French Fries">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#5E3B25"/><stop offset="100%" stop-color="#24150D"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="430" rx="190" ry="38" fill="#150B07" opacity="0.45"/>
+  <g transform="rotate(-12 340 270)"><rect x="315" y="160" width="24" height="170" rx="6" fill="#E3AE55"/></g>
+  <g transform="rotate(-4 375 260)"><rect x="355" y="135" width="24" height="185" rx="6" fill="#D59A42"/></g>
+  <g transform="rotate(6 410 265)"><rect x="395" y="145" width="24" height="180" rx="6" fill="#E8B862"/></g>
+  <g transform="rotate(14 445 275)"><rect x="435" y="165" width="24" height="165" rx="6" fill="#CF933B"/></g>
+  <path d="M250 300h300c-10 92-62 128-150 128s-140-36-150-128z" fill="#F3E7D8"/>
+  <ellipse cx="400" cy="300" rx="150" ry="22" fill="#E2D2BC"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#E6C59E" opacity="0.8">HEAVEN RUSTIC · FRENCH FRIES</text>
+</svg>

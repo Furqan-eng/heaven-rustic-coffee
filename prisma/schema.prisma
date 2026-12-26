@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+  name     String
+}
+
+model Category {
+  id        Int    @id @default(autoincrement())
+  name      String
+  slug      String @unique
+  group     String @default("Makanan")
+  sortOrder Int    @default(0)
+  menus     Menu[]
+}
+
+model Menu {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  price       Int
+  description String
+  imageUrl    String
+  images      String   @default("[]")
+  isAvailable Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([categoryId])
+}
+
+model CafeSetting {
+  id              Int    @id @default(autoincrement())
+  cafeName        String
+  tagline         String
+  aboutText       String
+  address         String
+  openHours       String
+  whatsappNumber  String
+  logoUrl         String @default("")
+  heroImageUrl    String @default("/uploads/hero-cafe.webp")
+  instagramHandle String @default("@heavenrusticcoffee")
+}

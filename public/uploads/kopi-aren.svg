@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Es Kopi Susu Gula Aren">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#6A442C"/><stop offset="100%" stop-color="#27160E"/></radialGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4B2818"/><stop offset="48%" stop-color="#E7D2B7"/><stop offset="82%" stop-color="#BE7B38"/><stop offset="100%" stop-color="#6B3713"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="465" rx="145" ry="26" fill="#170C07" opacity="0.5"/>
+  <path d="M315 170h170l-18 280c-1 14-12 24-26 24h-82c-14 0-25-10-26-24L315 170z" fill="url(#drink)" stroke="#F6ECE0" stroke-width="6" opacity="0.96"/>
+  <rect x="336" y="210" width="44" height="44" rx="8" transform="rotate(-10 358 232)" fill="#FFF9F0" opacity="0.35"/>
+  <rect x="405" y="230" width="48" height="48" rx="9" transform="rotate(14 429 254)" fill="#FFF9F0" opacity="0.3"/>
+  <line x1="452" y1="102" x2="404" y2="380" stroke="#C58F52" stroke-width="10" stroke-linecap="round" opacity="0.88"/>
+  <ellipse cx="400" cy="170" rx="85" ry="14" fill="#6F4329" stroke="#F6ECE0" stroke-width="5"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#E6C59E" opacity="0.8">HEAVEN RUSTIC · ES KOPI AREN</text>
+</svg>

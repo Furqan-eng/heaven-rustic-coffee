@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Rustic Waffle">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#613B24"/><stop offset="100%" stop-color="#25150D"/></radialGradient>
+    <linearGradient id="waf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E5AE5C"/><stop offset="100%" stop-color="#B9762D"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="405" rx="235" ry="68" fill="#150B06" opacity="0.45"/>
+  <ellipse cx="400" cy="390" rx="225" ry="64" fill="#F4EAE0"/>
+  <ellipse cx="400" cy="382" rx="194" ry="50" fill="#E3D5C5"/>
+  <rect x="270" y="210" width="260" height="190" rx="26" fill="url(#waf)" stroke="#9A5C1F" stroke-width="6"/>
+  <g fill="#8F541B" opacity="0.45">
+    <rect x="296" y="236" width="42" height="32" rx="6"/><rect x="352" y="236" width="42" height="32" rx="6"/><rect x="408" y="236" width="42" height="32" rx="6"/><rect x="464" y="236" width="42" height="32" rx="6"/>
+    <rect x="296" y="284" width="42" height="32" rx="6"/><rect x="352" y="284" width="42" height="32" rx="6"/><rect x="408" y="284" width="42" height="32" rx="6"/><rect x="464" y="284" width="42" height="32" rx="6"/>
+    <rect x="296" y="332" width="42" height="32" rx="6"/><rect x="352" y="332" width="42" height="32" rx="6"/><rect x="408" y="332" width="42" height="32" rx="6"/><rect x="464" y="332" width="42" height="32" rx="6"/>
+  </g>
+  <circle cx="400" cy="272" r="32" fill="#FFF8EE" opacity="0.95"/>
+  <path d="M320 262c30 22 68-14 106 8 34 20 60-6 84 12" fill="none" stroke="#8A4B16" stroke-width="7" stroke-linecap="round" opacity="0.82"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#E6C59E" opacity="0.8">HEAVEN RUSTIC · WAFFLE</text>
+</svg>

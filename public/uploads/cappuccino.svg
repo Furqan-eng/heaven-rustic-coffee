@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cappuccino">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#5B3826"/><stop offset="100%" stop-color="#24140D"/></radialGradient>
+    <radialGradient id="foam" cx="48%" cy="46%" r="55%"><stop offset="0%" stop-color="#FAF3E8"/><stop offset="70%" stop-color="#DFC4A2"/><stop offset="100%" stop-color="#8C5832"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="430" rx="225" ry="38" fill="#140A06" opacity="0.45"/>
+  <ellipse cx="400" cy="365" rx="188" ry="60" fill="#EFE4D6"/>
+  <ellipse cx="400" cy="355" rx="166" ry="46" fill="#DDD0BE"/>
+  <path d="M278 235c0 116 54 146 122 146s122-30 122-146H278z" fill="#FAF6F0"/>
+  <path d="M518 254c46 0 48 74-2 80" fill="none" stroke="#FAF6F0" stroke-width="22" stroke-linecap="round"/>
+  <ellipse cx="400" cy="235" rx="122" ry="40" fill="#E6D7C5"/>
+  <ellipse cx="400" cy="235" rx="108" ry="32" fill="url(#foam)"/>
+  <circle cx="400" cy="235" r="22" fill="#8B542E" opacity="0.25"/>
+  <path d="M366 156c0-18 14-28 14-46M400 148c0-20 14-30 14-50M434 156c0-16 12-26 12-44" fill="none" stroke="#F5E6D3" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#E6C59E" opacity="0.8">HEAVEN RUSTIC · CAPPUCCINO</text>
+</svg>

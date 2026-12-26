@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Caramel Latte">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#5E3A26"/><stop offset="100%" stop-color="#28160E"/></radialGradient>
+    <radialGradient id="crema" cx="45%" cy="45%" r="55%"><stop offset="0%" stop-color="#C88D51"/><stop offset="100%" stop-color="#7D4C27"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="435" rx="230" ry="38" fill="#1A0E09" opacity="0.45"/>
+  <ellipse cx="400" cy="365" rx="190" ry="62" fill="#EDE1D1"/>
+  <ellipse cx="400" cy="355" rx="170" ry="48" fill="#DDD0BE"/>
+  <path d="M275 230c0 120 55 150 125 150s125-30 125-150H275z" fill="#F6EFE5"/>
+  <path d="M522 250c46 0 48 76-2 82" fill="none" stroke="#F6EFE5" stroke-width="22" stroke-linecap="round"/>
+  <ellipse cx="400" cy="230" rx="125" ry="42" fill="#E9DCCB"/>
+  <ellipse cx="400" cy="230" rx="112" ry="34" fill="url(#crema)"/>
+  <path d="M400 212c-16-14-38 2-18 18l18 15 18-15c20-16-2-32-18-18z" fill="#F7EFE4" opacity="0.92"/>
+  <path d="M362 155c0-18 14-28 14-48M400 148c0-20 14-32 14-54M438 156c0-16 12-26 12-44" fill="none" stroke="#F5E6D3" stroke-width="5" stroke-linecap="round" opacity="0.38"/>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#E6C59E" opacity="0.8">HEAVEN RUSTIC · CARAMEL LATTE</text>
+</svg>
