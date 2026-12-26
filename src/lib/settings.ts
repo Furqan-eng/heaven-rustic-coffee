@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import { prisma } from "./prisma";
+import { CACHE_TAGS } from "./cache";
 
 const DEFAULT_CAFE_SETTING = {
   id: 1,
@@ -14,10 +16,21 @@ const DEFAULT_CAFE_SETTING = {
   instagramHandle: "@heavenrusticcoffee",
 };
 
-export async function getCafeSetting() {
-  try {
+const fetchSettingCached = unstable_cache(
+  async () => {
     const setting = await prisma.cafeSetting.findFirst();
     return setting ?? DEFAULT_CAFE_SETTING;
+  },
+  ["cafe-setting-main"],
+  {
+    revalidate: 300,
+    tags: [CACHE_TAGS.settings],
+  }
+);
+
+export async function getCafeSetting() {
+  try {
+    return await fetchSettingCached();
   } catch {
     return DEFAULT_CAFE_SETTING;
   }

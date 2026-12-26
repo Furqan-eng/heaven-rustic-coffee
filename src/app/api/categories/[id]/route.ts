@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { slugify } from "@/lib/format";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function PUT(
   req: NextRequest,
@@ -39,6 +41,11 @@ export async function PUT(
       data: { name, slug: finalSlug, ...(group ? { group } : {}) },
       include: { _count: { select: { menus: true } } },
     });
+
+    revalidateTag(CACHE_TAGS.categories);
+    revalidateTag(CACHE_TAGS.menus);
+    revalidatePath("/");
+    revalidatePath("/menu");
 
     return NextResponse.json({ ok: true, category });
   } catch {
@@ -78,6 +85,11 @@ export async function DELETE(
         )
       );
     }
+
+    revalidateTag(CACHE_TAGS.categories);
+    revalidateTag(CACHE_TAGS.menus);
+    revalidatePath("/");
+    revalidatePath("/menu");
 
     return NextResponse.json({ ok: true });
   } catch {

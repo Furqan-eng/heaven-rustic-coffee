@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function PUT(req: NextRequest) {
   const session = await getSession();
@@ -28,7 +29,9 @@ export async function PUT(req: NextRequest) {
       )
     );
 
-    revalidatePath("/", "layout");
+    revalidateTag(CACHE_TAGS.categories);
+    revalidateTag(CACHE_TAGS.menus);
+    revalidatePath("/");
     revalidatePath("/menu");
 
     return NextResponse.json({ ok: true });

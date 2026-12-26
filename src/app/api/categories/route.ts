@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { slugify } from "@/lib/format";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function GET() {
   const categories = await prisma.category.findMany({
@@ -44,6 +46,10 @@ export async function POST(req: NextRequest) {
       data: { name, slug, group, sortOrder },
       include: { _count: { select: { menus: true } } },
     });
+
+    revalidateTag(CACHE_TAGS.categories);
+    revalidatePath("/");
+    revalidatePath("/menu");
 
     return NextResponse.json({ ok: true, category }, { status: 201 });
   } catch {

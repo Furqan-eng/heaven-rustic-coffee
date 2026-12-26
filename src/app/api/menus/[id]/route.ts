@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { sanitizeMenuImages } from "@/lib/images";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function PUT(
   req: NextRequest,
@@ -57,6 +58,7 @@ export async function PUT(
       include: { category: true },
     });
 
+    revalidateTag(CACHE_TAGS.menus);
     revalidatePath("/");
     revalidatePath("/menu");
     revalidatePath(`/menu/${menuId}`);
@@ -94,6 +96,7 @@ export async function PATCH(
       select: { id: true, isAvailable: true },
     });
 
+    revalidateTag(CACHE_TAGS.menus);
     revalidatePath("/");
     revalidatePath("/menu");
 
@@ -120,6 +123,9 @@ export async function DELETE(
 
   try {
     await prisma.menu.delete({ where: { id: menuId } });
+    revalidateTag(CACHE_TAGS.menus);
+    revalidatePath("/");
+    revalidatePath("/menu");
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Gagal menghapus menu." }, { status: 500 });

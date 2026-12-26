@@ -1,27 +1,19 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { getCafeSetting } from "@/lib/settings";
+import { getCachedCategoriesWithCount, getCachedFeaturedMenus } from "@/lib/cache";
 import { formatRupiah } from "@/lib/format";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AddToCartButton from "@/components/AddToCartButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [setting, categories, featuredMenus] = await Promise.all([
     getCafeSetting(),
-    prisma.category.findMany({
-      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-      include: { _count: { select: { menus: true } } },
-    }),
-    prisma.menu.findMany({
-      where: { isFeatured: true },
-      include: { category: true },
-      orderBy: [{ category: { sortOrder: "asc" } }, { id: "asc" }],
-      take: 8,
-    }),
+    getCachedCategoriesWithCount().catch(() => []),
+    getCachedFeaturedMenus().catch(() => []),
   ]);
 
   return (

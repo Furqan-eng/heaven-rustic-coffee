@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { getCafeSetting } from "@/lib/settings";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function GET() {
   const setting = await getCafeSetting();
@@ -75,6 +76,7 @@ export async function PUT(req: NextRequest) {
         })
       : await prisma.cafeSetting.create({ data: payload });
 
+    revalidateTag(CACHE_TAGS.settings);
     revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true, setting });

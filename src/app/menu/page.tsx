@@ -1,11 +1,11 @@
-import { prisma } from "@/lib/prisma";
 import { getCafeSetting } from "@/lib/settings";
+import { getCachedCategories, getCachedAllMenus } from "@/lib/cache";
 import { parseMenuImages } from "@/lib/images";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MenuCatalogClient, { CategoryDTO, MenuDTO } from "@/components/MenuCatalogClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface MenuPageProps {
   searchParams: Promise<{ kategori?: string }>;
@@ -15,13 +15,8 @@ export default async function MenuPage({ searchParams }: MenuPageProps) {
   const params = await searchParams;
   const [setting, categories, menus] = await Promise.all([
     getCafeSetting(),
-    prisma.category.findMany({
-      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-    }),
-    prisma.menu.findMany({
-      include: { category: true },
-      orderBy: [{ category: { sortOrder: "asc" } }, { isFeatured: "desc" }, { id: "asc" }],
-    }),
+    getCachedCategories().catch(() => []),
+    getCachedAllMenus().catch(() => []),
   ]);
 
   const catDTOs: CategoryDTO[] = categories.map((c) => ({

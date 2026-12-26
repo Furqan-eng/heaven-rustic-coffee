@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { sanitizeMenuImages } from "@/lib/images";
+import { CACHE_TAGS } from "@/lib/cache";
 
 export async function GET() {
   const menus = await prisma.menu.findMany({
@@ -55,6 +56,7 @@ export async function POST(req: NextRequest) {
       include: { category: true },
     });
 
+    revalidateTag(CACHE_TAGS.menus);
     revalidatePath("/");
     revalidatePath("/menu");
 

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import NavigationProgress from "@/components/NavigationProgress";
 import { getCafeSetting } from "@/lib/settings";
 
 export const metadata: Metadata = {
@@ -35,6 +37,9 @@ export default async function RootLayout({
       <body className="font-sans min-h-screen flex flex-col">
         <ThemeProvider>
           <CartProvider>
+            <Suspense fallback={null}>
+              <NavigationProgress />
+            </Suspense>
             {children}
             <CartDrawer
               cafeName={setting.cafeName}

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Sparkles, XCircle } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { getCafeSetting } from "@/lib/settings";
+import { getCachedMenuById, getCachedRelatedMenus } from "@/lib/cache";
 import { formatRupiah } from "@/lib/format";
 import { parseMenuImages } from "@/lib/images";
 import Navbar from "@/components/Navbar";
@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 import AddToCartButton from "@/components/AddToCartButton";
 import MenuImageCarousel from "@/components/MenuImageCarousel";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface DetailPageProps {
   params: Promise<{ id: string }>;
@@ -25,21 +25,14 @@ export default async function MenuDetailPage({ params }: DetailPageProps) {
 
   const [setting, item] = await Promise.all([
     getCafeSetting(),
-    prisma.menu.findUnique({
-      where: { id: menuId },
-      include: { category: true },
-    }),
+    getCachedMenuById(menuId),
   ]);
 
   if (!item) {
     notFound();
   }
 
-  const related = await prisma.menu.findMany({
-    where: { categoryId: item.categoryId, id: { not: item.id } },
-    take: 3,
-    orderBy: { isFeatured: "desc" },
-  });
+  const related = await getCachedRelatedMenus(item.categoryId, item.id);
 
   const badgeLabel = item.isFeatured
     ? item.description.includes("Rekomendasi")
