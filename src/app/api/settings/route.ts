@@ -49,6 +49,9 @@ export async function PUT(req: NextRequest) {
         ? instagramRaw
         : `@${instagramRaw}`
       : "";
+    const bankName = String(body.bankName || "").trim();
+    const bankAccountNumber = String(body.bankAccountNumber || "").trim();
+    const bankAccountHolder = String(body.bankAccountHolder || "").trim();
 
     if (cafeName.length < 2) {
       return NextResponse.json(
@@ -69,6 +72,9 @@ export async function PUT(req: NextRequest) {
       faviconUrl,
       heroImageUrl,
       instagramHandle,
+      bankName,
+      bankAccountNumber,
+      bankAccountHolder,
     };
 
     const setting = existing

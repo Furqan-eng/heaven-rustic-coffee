@@ -47,6 +47,9 @@ export default async function RootLayout({
             <CartDrawer
               cafeName={setting.cafeName}
               whatsappNumber={setting.whatsappNumber}
+              bankName={setting.bankName}
+              bankAccountNumber={setting.bankAccountNumber}
+              bankAccountHolder={setting.bankAccountHolder}
             />
           </CartProvider>
         </ThemeProvider>

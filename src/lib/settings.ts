@@ -15,6 +15,9 @@ const DEFAULT_CAFE_SETTING = {
   faviconUrl: "",
   heroImageUrl: "/uploads/hero-cafe.webp",
   instagramHandle: "@heavenrusticcoffee",
+  bankName: "",
+  bankAccountNumber: "",
+  bankAccountHolder: "",
 };
 
 const fetchSettingCached = unstable_cache(

@@ -10,6 +10,9 @@ import {
   Trash2,
   MessageCircle,
   AlertCircle,
+  Landmark,
+  Copy,
+  Check,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import {
@@ -22,11 +25,17 @@ import { swalConfirmDelete, swalSuccess } from "@/lib/swal";
 interface CartDrawerProps {
   cafeName: string;
   whatsappNumber: string;
+  bankName?: string;
+  bankAccountNumber?: string;
+  bankAccountHolder?: string;
 }
 
 export default function CartDrawer({
   cafeName,
   whatsappNumber,
+  bankName = "",
+  bankAccountNumber = "",
+  bankAccountHolder = "",
 }: CartDrawerProps) {
   const pathname = usePathname();
   const {
@@ -45,6 +54,18 @@ export default function CartDrawer({
   const [tableNumber, setTableNumber] = useState("");
   const [notes, setNotes] = useState("");
   const [formError, setFormError] = useState("");
+  const [copiedRek, setCopiedRek] = useState(false);
+
+  async function handleCopyRek() {
+    if (!bankAccountNumber.trim()) return;
+    try {
+      await navigator.clipboard.writeText(bankAccountNumber.trim());
+      setCopiedRek(true);
+      setTimeout(() => setCopiedRek(false), 2000);
+    } catch {
+      /* ignore */
+    }
+  }
 
   if (pathname.startsWith("/admin")) {
     return null;
@@ -299,6 +320,44 @@ export default function CartDrawer({
                         className="mt-1 w-full resize-none rounded-xl border border-[var(--border-card)] bg-[var(--bg-input)] px-3.5 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)]/60 outline-none focus:border-[var(--accent)]"
                       />
                     </div>
+
+                    {bankAccountNumber.trim() && (
+                      <div className="rounded-xl border border-[var(--accent)]/40 bg-[var(--bg-card)] p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                            <Landmark className="h-3.5 w-3.5" />
+                            <span>
+                              Rekening Pembayaran{bankName.trim() ? ` · ${bankName.trim()}` : ""}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={handleCopyRek}
+                            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-card)] bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-main)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          >
+                            {copiedRek ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-500" />
+                                Tersalin
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3 text-[var(--accent)]" />
+                                Salin
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <p className="mt-1.5 font-mono text-base font-bold tracking-wider text-[var(--text-main)]">
+                          {bankAccountNumber.trim()}
+                        </p>
+                        {bankAccountHolder.trim() && (
+                          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                            a.n. {bankAccountHolder.trim()}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {formError && (
                       <p className="flex items-center gap-1.5 rounded-xl border border-red-400/40 bg-red-500/15 px-3 py-2 text-xs font-medium text-red-400">

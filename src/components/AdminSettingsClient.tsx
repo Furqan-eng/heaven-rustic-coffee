@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Upload, RotateCcw, Save, Image as ImageIcon, ShieldCheck, Eye, EyeOff } from "lucide-react";
+import { Upload, RotateCcw, Save, Image as ImageIcon, ShieldCheck, Eye, EyeOff, Landmark } from "lucide-react";
 import { swalSuccess, swalError } from "@/lib/swal";
 
 export interface CafeSettingDTO {
@@ -17,6 +17,9 @@ export interface CafeSettingDTO {
   faviconUrl: string;
   heroImageUrl: string;
   instagramHandle: string;
+  bankName: string;
+  bankAccountNumber: string;
+  bankAccountHolder: string;
 }
 
 interface AdminAccountDTO {
@@ -432,6 +435,60 @@ export default function AdminSettingsClient({
             onChange={(e) => setForm((p) => ({ ...p, aboutText: e.target.value }))}
             className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#2E331D] outline-none focus:border-[#B87D4B] focus:bg-white"
           />
+        </div>
+
+        {/* Rekening Pembayaran */}
+        <div className="mt-6 rounded-2xl border border-[#E6DFD1] bg-[#FBF9F4] p-4 sm:p-5">
+          <div className="flex items-center gap-2">
+            <Landmark className="h-4 w-4 text-[#B87D4B]" />
+            <h3 className="font-serif text-base font-bold text-[#2E331D]">
+              Rekening Pembayaran (Opsional)
+            </h3>
+          </div>
+          <p className="mt-1 text-xs text-[#5E6153]">
+            Jika diisi, nomor rekening akan otomatis tampil di bawah kolom Catatan pada Keranjang Pesanan pelanggan lengkap dengan tombol Salin.
+          </p>
+
+          <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
+            <div>
+              <label className="block text-xs font-semibold text-[#2E331D]">
+                Nama Bank
+              </label>
+              <input
+                type="text"
+                value={form.bankName}
+                onChange={(e) => setForm((p) => ({ ...p, bankName: e.target.value }))}
+                placeholder="Contoh: BCA / BRI / BSI"
+                className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-white px-3.5 py-2.5 text-sm text-[#2E331D] outline-none focus:border-[#B87D4B]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#2E331D]">
+                Nomor Rekening
+              </label>
+              <input
+                type="text"
+                value={form.bankAccountNumber}
+                onChange={(e) => setForm((p) => ({ ...p, bankAccountNumber: e.target.value }))}
+                placeholder="Contoh: 1234567890"
+                className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-white px-3.5 py-2.5 text-sm text-[#2E331D] outline-none focus:border-[#B87D4B]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#2E331D]">
+                Atas Nama
+              </label>
+              <input
+                type="text"
+                value={form.bankAccountHolder}
+                onChange={(e) => setForm((p) => ({ ...p, bankAccountHolder: e.target.value }))}
+                placeholder="Contoh: Heaven Rustic Coffee"
+                className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-white px-3.5 py-2.5 text-sm text-[#2E331D] outline-none focus:border-[#B87D4B]"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="mt-6 flex justify-end border-t border-[#E6DFD1] pt-5">
