@@ -52,6 +52,7 @@ export async function PUT(req: NextRequest) {
     const bankName = String(body.bankName || "").trim();
     const bankAccountNumber = String(body.bankAccountNumber || "").trim();
     const bankAccountHolder = String(body.bankAccountHolder || "").trim();
+    const whatsappMessageTemplate = String(body.whatsappMessageTemplate || "").trim();
 
     if (cafeName.length < 2) {
       return NextResponse.json(
@@ -75,6 +76,7 @@ export async function PUT(req: NextRequest) {
       bankName,
       bankAccountNumber,
       bankAccountHolder,
+      whatsappMessageTemplate,
     };
 
     const setting = existing

@@ -35,6 +35,20 @@ export interface WhatsAppOrderItem {
   quantity: number;
 }
 
+export const DEFAULT_WHATSAPP_TEMPLATE = [
+  "Halo {cafeName}, saya ingin memesan:",
+  "",
+  "{items}",
+  "",
+  "*Total Estimasi: {total}*",
+  "",
+  "Nama: {customerName}",
+  "No. Meja: {tableNumber}",
+  "Catatan: {notes}",
+  "",
+  "Terima kasih!",
+].join("\n");
+
 export function buildWhatsAppOrderMessage(params: {
   cafeName: string;
   items: WhatsAppOrderItem[];
@@ -42,26 +56,26 @@ export function buildWhatsAppOrderMessage(params: {
   customerName: string;
   tableNumber?: string;
   notes?: string;
+  template?: string;
 }): string {
-  const itemLines = params.items.map(
-    (item, index) =>
-      `${index + 1}. ${item.name} (${item.quantity}x) - ${formatRupiah(item.price * item.quantity)}`
-  );
+  const itemLines = params.items
+    .map(
+      (item, index) =>
+        `${index + 1}. ${item.name} (${item.quantity}x) - ${formatRupiah(item.price * item.quantity)}`
+    )
+    .join("\n");
 
   const tableText = params.tableNumber?.trim() ? params.tableNumber.trim() : "-";
   const notesText = params.notes?.trim() ? params.notes.trim() : "-";
+  const templateText = params.template?.trim()
+    ? params.template
+    : DEFAULT_WHATSAPP_TEMPLATE;
 
-  return [
-    `Halo ${params.cafeName}, saya ingin memesan:`,
-    "",
-    ...itemLines,
-    "",
-    `*Total Estimasi: ${formatRupiah(params.totalPrice)}*`,
-    "",
-    `Nama: ${params.customerName.trim()}`,
-    `No. Meja: ${tableText}`,
-    `Catatan: ${notesText}`,
-    "",
-    "Terima kasih!",
-  ].join("\n");
+  return templateText
+    .replaceAll("{cafeName}", params.cafeName)
+    .replaceAll("{items}", itemLines)
+    .replaceAll("{total}", formatRupiah(params.totalPrice))
+    .replaceAll("{customerName}", params.customerName.trim())
+    .replaceAll("{tableNumber}", tableText)
+    .replaceAll("{notes}", notesText);
 }

@@ -18,6 +18,7 @@ const DEFAULT_CAFE_SETTING = {
   bankName: "",
   bankAccountNumber: "",
   bankAccountHolder: "",
+  whatsappMessageTemplate: "",
 };
 
 const fetchSettingCached = unstable_cache(

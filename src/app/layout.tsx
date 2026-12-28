@@ -50,6 +50,7 @@ export default async function RootLayout({
               bankName={setting.bankName}
               bankAccountNumber={setting.bankAccountNumber}
               bankAccountHolder={setting.bankAccountHolder}
+              whatsappMessageTemplate={setting.whatsappMessageTemplate}
             />
           </CartProvider>
         </ThemeProvider>

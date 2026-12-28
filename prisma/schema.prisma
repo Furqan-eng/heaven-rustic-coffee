@@ -52,7 +52,8 @@ model CafeSetting {
   faviconUrl        String @default("")
   heroImageUrl      String @default("/uploads/hero-cafe.webp")
   instagramHandle   String @default("@heavenrusticcoffee")
-  bankName          String @default("")
-  bankAccountNumber String @default("")
-  bankAccountHolder String @default("")
+  bankName                String @default("")
+  bankAccountNumber       String @default("")
+  bankAccountHolder       String @default("")
+  whatsappMessageTemplate String @default("")
 }

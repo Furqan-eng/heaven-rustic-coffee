@@ -28,6 +28,7 @@ interface CartDrawerProps {
   bankName?: string;
   bankAccountNumber?: string;
   bankAccountHolder?: string;
+  whatsappMessageTemplate?: string;
 }
 
 export default function CartDrawer({
@@ -36,6 +37,7 @@ export default function CartDrawer({
   bankName = "",
   bankAccountNumber = "",
   bankAccountHolder = "",
+  whatsappMessageTemplate = "",
 }: CartDrawerProps) {
   const pathname = usePathname();
   const {
@@ -102,6 +104,7 @@ export default function CartDrawer({
       customerName,
       tableNumber,
       notes,
+      template: whatsappMessageTemplate,
     });
 
     const url = `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;

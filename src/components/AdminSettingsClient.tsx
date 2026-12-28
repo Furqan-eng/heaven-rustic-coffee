@@ -2,8 +2,48 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Upload, RotateCcw, Save, Image as ImageIcon, ShieldCheck, Eye, EyeOff, Landmark } from "lucide-react";
+import { Upload, RotateCcw, Save, Image as ImageIcon, ShieldCheck, Eye, EyeOff, Landmark, MessageSquareText } from "lucide-react";
 import { swalSuccess, swalError } from "@/lib/swal";
+import { buildWhatsAppOrderMessage, DEFAULT_WHATSAPP_TEMPLATE } from "@/lib/format";
+
+const WA_TEMPLATE_PRESETS = [
+  {
+    label: "Indonesia (Bawaan)",
+    value: DEFAULT_WHATSAPP_TEMPLATE,
+  },
+  {
+    label: "Santai & Ramah",
+    value: [
+      "Halo kak {cafeName} 👋, mau pesan dong:",
+      "",
+      "{items}",
+      "",
+      "*Total: {total}*",
+      "",
+      "Atas Nama: {customerName}",
+      "Meja: {tableNumber}",
+      "Catatan: {notes}",
+      "",
+      "Makasih ya kak! 🙏",
+    ].join("\n"),
+  },
+  {
+    label: "English",
+    value: [
+      "Hello {cafeName}, I would like to order:",
+      "",
+      "{items}",
+      "",
+      "*Estimated Total: {total}*",
+      "",
+      "Name: {customerName}",
+      "Table No.: {tableNumber}",
+      "Notes: {notes}",
+      "",
+      "Thank you!",
+    ].join("\n"),
+  },
+];
 
 export interface CafeSettingDTO {
   id: number;
@@ -20,6 +60,7 @@ export interface CafeSettingDTO {
   bankName: string;
   bankAccountNumber: string;
   bankAccountHolder: string;
+  whatsappMessageTemplate: string;
 }
 
 interface AdminAccountDTO {
@@ -487,6 +528,85 @@ export default function AdminSettingsClient({
                 placeholder="Contoh: Heaven Rustic Coffee"
                 className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-white px-3.5 py-2.5 text-sm text-[#2E331D] outline-none focus:border-[#B87D4B]"
               />
+            </div>
+          </div>
+        </div>
+
+        {/* Template & Bahasa Pesan WhatsApp */}
+        <div className="mt-5 rounded-2xl border border-[#E6DFD1] bg-[#FBF9F4] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MessageSquareText className="h-4 w-4 text-[#B87D4B]" />
+              <h3 className="font-serif text-base font-bold text-[#2E331D]">
+                Template &amp; Bahasa Pesan WhatsApp
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WA_TEMPLATE_PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() =>
+                    setForm((p) => ({ ...p, whatsappMessageTemplate: preset.value }))
+                  }
+                  className="rounded-lg border border-[#E6DFD1] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#2E331D] transition hover:border-[#B87D4B] hover:bg-[#F7F3EA]"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="mt-1 text-xs text-[#5E6153]">
+            Ubah kalimat atau bahasa pesan otomatis yang dikirim ke WhatsApp saat pelanggan menekan <strong>Pesan via WhatsApp</strong>. Kosongkan untuk memakai bahasa Indonesia bawaan.
+          </p>
+
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {["{cafeName}", "{items}", "{total}", "{customerName}", "{tableNumber}", "{notes}"].map(
+              (token) => (
+                <code
+                  key={token}
+                  className="rounded-md border border-[#E6DFD1] bg-white px-2 py-0.5 text-[11px] font-medium text-[#A66D3B]"
+                >
+                  {token}
+                </code>
+              )
+            )}
+          </div>
+
+          <div className="mt-3 grid gap-4 lg:grid-cols-2">
+            <div>
+              <label className="block text-xs font-semibold text-[#2E331D]">
+                Format Pesan
+              </label>
+              <textarea
+                rows={8}
+                value={form.whatsappMessageTemplate}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, whatsappMessageTemplate: e.target.value }))
+                }
+                placeholder={DEFAULT_WHATSAPP_TEMPLATE}
+                className="mt-1.5 w-full rounded-xl border border-[#E6DFD1] bg-white px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#2E331D] outline-none focus:border-[#B87D4B]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#2E331D]">
+                Pratinjau Pesan WhatsApp
+              </label>
+              <pre className="mt-1.5 h-[196px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#E6DFD1] bg-[#E8F5E9]/60 p-3.5 font-sans text-xs leading-relaxed text-[#2E331D]">
+                {buildWhatsAppOrderMessage({
+                  cafeName: form.cafeName || "Heaven Rustic Coffee",
+                  items: [
+                    { name: "Es Kopi Susu Heaven", price: 28000, quantity: 2 },
+                    { name: "Ayam Kremes", price: 33000, quantity: 1 },
+                  ],
+                  totalPrice: 89000,
+                  customerName: "Budi",
+                  tableNumber: "Meja 04",
+                  notes: "Less sugar",
+                  template: form.whatsappMessageTemplate,
+                })}
+              </pre>
             </div>
           </div>
         </div>
